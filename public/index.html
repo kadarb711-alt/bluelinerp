@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>BlueLineRP — One City. Endless Stories.</title>
+
+<meta name="description"
+      content="Join BlueLineRP, a public FiveM roleplay community. No whitelist required.">
+
+<link rel="icon" href="/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<style>
+:root {
+    --blue: #008cff;
+    --ice: #70d7ff;
+    --navy: #040b17;
+    --panel: #0a192d;
+    --muted: #a0b6d1;
+    --border: #89cfff22;
+    --green: #50eab3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    background: var(--navy);
+    color: white;
+    font-family: Inter, sans-serif;
+    min-height: 100vh;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,input,textarea,select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--ice);
+    outline-offset: 5px;
+}
+
+::selection {
+    background: var(--blue);
+    color: white;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--blue);
+    border-radius: 8px;
+}
+
+.container {
+    width: min(1180px, 89%);
+    margin: auto;
+}
+
+.blue {
+    color: var(--ice);
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+h1,h2,h3 {
+    overflow-wrap: anywhere;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 82% 30%,
+            #10396b,
+            transparent 58%
+        ),
+        linear-gradient(135deg,#030914,#071831);
+}
+
+.background::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background:
+        radial-gradient(
+            ellipse at 70% 35%,
+            #008cff30,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 25% 70%,
+            #00bbff15,
+            transparent 45%
+        );
+    animation: northernLights 15s ease-in-out infinite alternate;
+}
+
+@keyframes northernLights {
+    from {
+        transform: translate(-5%,-5%) rotate(-6deg);
+    }
+    to {
+        transform: translate(5%,5%) rotate(8deg);
+    }
+}
+
+#snow {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #040b17df;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    white-space: nowrap;
+    font-family: 'Barlow Condensed',sans-serif;
+    font-weight: 800;
+    font-size: 31px;
+    font-style: italic;
+}
+
+.brand img {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid #ffffff40;
+}
+
+.links {
+    display: flex;
+    gap: 27px;
+    align-items: center;
+}
+
+.links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: #bed2ec;
+    transition: .25s;
+}
+
+.links a:hover {
+    color: var(--ice);
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 17px 27px;
+    color: white;
+    background: linear-gradient(
+        120deg,#009dff,#005ee6
+    );
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid #80dfff45;
+    transition: .3s;
+    box-shadow: 0 8px 30px #008cff25;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px #008cff55;
+}
+
+.secondary {
+    background: #ffffff0b;
+    border-color: #ffffff30;
+    backdrop-filter: blur(12px);
+    box-shadow: none;
+}
+
+.secondary:hover {
+    background: #008cff25;
+}
+
+.small {
+    padding: 12px 19px;
+    font-size: 13px;
+}
+
+.danger {
+    background: #ff455515;
+    border-color: #ff455555;
+    color: #ff929d;
+    box-shadow: none;
+}
+
+.success {
+    background: #20ca8c15;
+    border-color: #20ca8c50;
+    color: #65f0b9;
+    box-shadow: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: calc(100svh - 85px);
+    display: flex;
+    align-items: center;
+    padding: 95px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.hero-content {
+    animation: entrance .85s ease both;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 800;
+    color: var(--ice);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 35px;
+    height: 2px;
+    background: var(--blue);
+    box-shadow: 0 0 15px var(--blue);
+}
+
+h1,h2 {
+    font-family: 'Barlow Condensed',sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(85px,10vw,150px);
+    font-style: italic;
+    line-height: .85;
+    letter-spacing: -3px;
+}
+
+h1 span {
+    display: block;
+    background: linear-gradient(
+        125deg,
+        #e6f7ff,
+        #66cfff 30%,
+        #008cff 80%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    padding-right: 15px;
+    padding-bottom: 10px;
+    filter: drop-shadow(0 0 35px #008cff30);
+}
+
+.tagline {
+    font-weight: 800;
+    font-size: 23px;
+    margin: 30px 0 14px;
+}
+
+.hero p {
+    max-width: 500px;
+    font-size: 16px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.badge {
+    background: #081729b0;
+    border: 1px solid #89cfff25;
+    padding: 10px 13px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #c6d9f1;
+}
+
+.public {
+    color: var(--green);
+    border-color: #50eab340;
+}
+
+.logo-area {
+    position: relative;
+    isolation: isolate;
+}
+
+.logo-area::before {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    background: #008cff80;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(90px);
+    animation: glow 5s infinite alternate;
+}
+
+@keyframes glow {
+    from {opacity:.4}
+    to {opacity:1}
+}
+
+.hero-logo {
+    display: block;
+    width: 100%;
+    border-radius: 35px;
+    border: 1px solid #a7e4ff70;
+    box-shadow:
+        0 25px 100px #008cff35,
+        0 0 0 10px #ffffff05;
+    animation: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0) rotate(1deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(-1deg);
+    }
+}
+
+/* SECTIONS */
+
+section.content {
+    padding: 95px 0;
+    border-top: 1px solid #89cfff12;
+}
+
+h2 {
+    font-size: clamp(44px,5.5vw,72px);
+    line-height: 1;
+    margin-bottom: 22px;
+    letter-spacing: -1px;
+}
+
+.intro {
+    max-width: 620px;
+    margin-bottom: 40px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.card {
+    padding: 30px;
+    background: linear-gradient(
+        145deg,
+        #102643c9,
+        #081629dd
+    );
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(15px);
+    transition: .35s;
+    overflow-wrap: anywhere;
+}
+
+.grid .card:hover {
+    transform: translateY(-7px);
+    border-color: #008cff80;
+    box-shadow: 0 15px 45px #008cff20;
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    background: #008cff15;
+    border: 1px solid #008cff30;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.news-card {
+    margin: 17px 0;
+}
+
+.date {
+    color: var(--ice);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+details {
+    padding: 22px;
+    margin-bottom: 13px;
+    background: #0b1c32c0;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+details[open] {
+    border-color: #008cff80;
+}
+
+summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+summary::after {
+    content: "+";
+    color: var(--ice);
+    font-size: 23px;
+}
+
+details[open] summary::after {
+    content: "−";
+}
+
+details p {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.cta {
+    text-align: center;
+    padding: 90px 30px;
+    background:
+        radial-gradient(
+            ellipse at 50% 110%,
+            #008cff40,
+            transparent 70%
+        ),
+        #0a192ccc;
+}
+
+.cta .actions {
+    justify-content: center;
+}
+
+/* FORMS */
+
+label {
+    display: block;
+    margin: 20px 0 9px;
+    font-size: 13px;
+    color: #c5d9ef;
+    font-weight: 600;
+}
+
+input,textarea,select {
+    width: 100%;
+    background: #040e1f;
+    border: 1px solid #89cfff30;
+    padding: 15px;
+    border-radius: 8px;
+    outline: none;
+    color: white;
+}
+
+input:focus,textarea:focus,select:focus {
+    border-color: var(--blue);
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+    accent-color: var(--blue);
+}
+
+textarea {
+    line-height: 1.6;
+    min-height: 140px;
+    resize: vertical;
+}
+
+form .btn {
+    margin-top: 20px;
+}
+
+.notice {
+    padding: 17px;
+    margin: 18px 0;
+    background: #008cff18;
+    border: 1px solid #008cff40;
+    color: #b2ddff;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#maintenance {
+    text-align: center;
+    background: #dca50020;
+    border-bottom: 1px solid #dca50045;
+    padding: 14px;
+    color: #ffe08b;
+    font-size: 13px;
+}
+
+/* ADMIN */
+
+#adminPage {
+    min-height: 80vh;
+    padding: 80px 0;
+}
+
+.login {
+    max-width: 470px;
+    margin: 70px auto;
+}
+
+.admin-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.admin-content {
+    display: grid;
+    grid-template-columns: 220px minmax(0,1fr);
+    gap: 25px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar button {
+    text-align: left;
+    background: #0b1b30;
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #008cff25;
+    border-color: var(--blue);
+}
+
+.admin-tab .card {
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    padding: 22px;
+    background: #0a192d;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 36px;
+    color: var(--ice);
+    margin-top: 10px;
+}
+
+.stat span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#toast {
+    position: fixed;
+    z-index: 999;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    background: #0a1c34;
+    color: white;
+    border: 1px solid #008cff70;
+    padding: 18px 25px;
+    border-radius: 10px;
+    max-width: 90%;
+    width: max-content;
+    font-size: 14px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 45px 0;
+    background: #030913a0;
+}
+
+.footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+footer a,footer p {
+    font-size: 12px;
+    color: #92a9c5;
+}
+
+footer a:hover {
+    color: var(--ice);
+}
+
+footer .disclaimer {
+    margin-top: 22px;
+    font-size: 11px;
+    color: #7186a0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+    .hero-grid,.split,.admin-content {
+        grid-template-columns: 1fr;
+    }
+
+    .logo-area {
+        max-width: 500px;
+        margin: auto;
+        width: 100%;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .links {
+        gap: 14px;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+@media(max-width:750px) {
+    nav {
+        flex-wrap: wrap;
+        padding: 14px 0;
+        gap: 15px;
+    }
+
+    .brand {
+        font-size: 25px;
+    }
+
+    .brand img {
+        height: 42px;
+        width: 42px;
+    }
+
+    .links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .links a {
+        font-size: 11px;
+    }
+
+    h1 {
+        font-size: clamp(75px,19vw,115px);
+    }
+
+    .hero {
+        padding: 70px 0;
+    }
+
+    .grid,.stats {
+        grid-template-columns: 1fr;
+    }
+
+    .actions .btn {
+        width: 100%;
+    }
+
+    .card {
+        padding: 23px;
+    }
+
+    .hero-logo {
+        border-radius: 23px;
+    }
+
+    section.content {
+        padding: 70px 0;
+    }
+
+    .cta {
+        padding: 60px 20px;
+    }
+
+    .badge {
+        padding: 9px;
+        font-size: 9px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    #snow {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header>
+    <nav class="container">
+
+        <a href="/" class="brand">
+            <img src="/logo.png" alt="">
+            <div>BLUE<span class="blue">LINE</span> RP</div>
+        </a>
+
+        <div class="links">
+            <a href="/#home">Home</a>
+            <a href="/#about">About</a>
+            <a href="/#news">News</a>
+            <a href="/#rules">Rules</a>
+            <a href="/#applications">Applications</a>
+            <a href="/#appeals">Appeals</a>
+        </div>
+
+        <a class="btn small connect"
+           href="https://cfx.re/join/lemr9vv"
+           target="_blank"
+           rel="noopener">
+            ▶ Play Now
+        </a>
+
+    </nav>
+</header>
+
+<div id="maintenance" hidden>
+    ⚠ BlueLineRP is undergoing maintenance.
+    Please check Discord for updates.
+</div>
+
+<!-- PUBLIC WEBSITE -->
+
+<main id="publicPage">
+
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Public FiveM Roleplay
+            </div>
+
+            <h1>
+                BLUE
+                <span>LINE RP.</span>
+            </h1>
+
+            <div class="tagline">
+                One City. Endless Stories.
+            </div>
+
+            <p id="description">
+                Welcome to BlueLineRP, a public FiveM roleplay community.
+                Create your character, build your reputation and
+                discover where your story takes you.
+            </p>
+
+            <div class="actions">
+                <a class="btn connect"
+                   href="https://cfx.re/join/lemr9vv"
+                   target="_blank"
+                   rel="noopener">
+                    ▶ Connect to Server
+                </a>
+
+                <a class="btn secondary discord"
+                   href="https://discord.gg/DyxGJ6CnD"
+                   target="_blank"
+                   rel="noopener">
+                    Join Discord →
+                </a>
+            </div>
+
+            <div class="badges">
+                <span class="badge public">● PUBLIC SERVER</span>
+                <span class="badge">NO WHITELIST</span>
+                <span class="badge">FIVEM</span>
+            </div>
+
+        </div>
+
+        <div class="logo-area">
+            <img class="hero-logo"
+                 src="/logo.png"
+                 alt="BlueLine Roleplay snowy skyline logo">
+        </div>
+
+    </div>
+</section>
+
+<section class="content" id="news">
+    <div class="container">
+
+        <div class="eyebrow">Community Updates</div>
+
+        <h2>Latest <span class="blue">News.</span></h2>
+
+        <div id="newsList">
+            <article class="card news-card">
+                <div class="date">COMMUNITY ANNOUNCEMENT</div>
+                <h3>Welcome to BlueLineRP!</h3>
+                <p>Join our Discord and start your journey today.</p>
+            </article>
+        </div>
+
+    </div>
+</section>
+
+<section class="content" id="about">
+    <div class="container">
+
+        <div class="eyebrow">Explore The City</div>
+
+        <h2>Choose Your <span class="blue">Story.</span></h2>
+
+        <p class="intro">
+            Every character has a beginning. Discover the stories
+            you can create in our roleplay community.
+        </p>
+
+        <div class="grid">
+
+            <article class="card">
+                <div class="icon">🚔</div>
+                <h3>Law Enforcement</h3>
+                <p>Discover life behind the badge and protect the citizens of Los Santos.</p>
+            </article>
+
+            <article class="card">
+                <div class="icon">🚑</div>
+                <h3>Emergency Services</h3>
+                <p>Respond to emergencies and make a difference through medical roleplay.</p>
+            </article>
+
+            <article class="card">
+                <div class="icon">🏎️</div>
+                <h3>Civilian Life</h3>
+                <p>Create your identity, meet new people and discover the city.</p>
+            </article>
+
+            <article class="card">
+                <div class="icon">💼</div>
+                <h3>Business Roleplay</h3>
+                <p>Build relationships and establish your character's reputation.</p>
+            </article>
+
+            <article class="card">
+                <div class="icon">🌆</div>
+                <h3>Street Life</h3>
+                <p>Form alliances, develop rivalries and explore the city's underground.</p>
+            </article>
+
+            <article class="card">
+                <div class="icon">🤝</div>
+                <h3>Our Community</h3>
+                <p>Meet fellow roleplayers and become part of the BlueLineRP community.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="content" id="rules">
+    <div class="container split">
+
+        <div>
+            <div class="eyebrow">Community Guidelines</div>
+            <h2>Server <span class="blue">Rules.</span></h2>
+
+            <p>
+                Good roleplay starts with respect.
+                Please familiarize yourself with our rules.
+            </p>
+
+            <div class="actions">
+                <a class="btn secondary discord"
+                   href="https://discord.gg/DyxGJ6CnD"
+                   target="_blank"
+                   rel="noopener">
+                    Open Discord →
+                </a>
+            </div>
+        </div>
+
+        <div id="rulesList">
+            <p>Loading server rules...</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="content" id="applications">
+    <div class="container">
+
+        <div class="eyebrow">Get Involved</div>
+
+        <h2>Community <span class="blue">Applications.</span></h2>
+
+        <p class="intro">
+            You do not need to apply to play.
+            These forms are for staff positions and ban appeals only.
+            Responses are reviewed privately by the server owner.
+        </p>
+
+        <div class="split">
+
+            <form class="card submission">
+                <input type="hidden" name="kind" value="application">
+
+                <h3>📋 Staff Application</h3>
+                <p>Interested in helping manage our community?</p>
+
+                <label>In-game Name</label>
+                <input name="name" maxlength="80" required>
+
+                <label>Discord Username</label>
+                <input name="discord" maxlength="80" required>
+
+                <label>Why do you want to become staff?</label>
+                <textarea name="message"
+                          minlength="20"
+                          maxlength="4000"
+                          required></textarea>
+
+                <button class="btn" type="submit">
+                    Submit Application
+                </button>
+
+                <p class="form-result" role="status"></p>
+            </form>
+
+            <form class="card submission" id="appeals">
+                <input type="hidden" name="kind" value="appeal">
+
+                <h3>⚖️ Ban Appeal</h3>
+                <p>Request a review of your server ban.</p>
+
+                <label>In-game Name</label>
+                <input name="name" maxlength="80" required>
+
+                <label>Discord Username</label>
+                <input name="discord" maxlength="80" required>
+
+                <label>Ban ID, reason and explanation</label>
+                <textarea name="message"
+                          minlength="20"
+                          maxlength="4000"
+                          required></textarea>
+
+                <button class="btn" type="submit">
+                    Submit Appeal
+                </button>
+
+                <p class="form-result" role="status"></p>
+            </form>
+
+        </div>
+
+        <p style="margin-top:20px;font-size:12px">
+            Do not submit passwords, personal documents or other
+            sensitive information. Contact the owner through Discord
+            to request deletion of your submission.
+        </p>
+
+    </div>
+</section>
+
+<section class="content">
+    <div class="container">
+
+        <div class="card cta">
+
+            <h2>The City Is <span class="blue">Waiting.</span></h2>
+
+            <p>No whitelist. No lengthy applications. Just roleplay.</p>
+
+            <div class="actions">
+                <a class="btn connect"
+                   href="https://cfx.re/join/lemr9vv"
+                   target="_blank"
+                   rel="noopener">
+                    ▶ Play BlueLineRP
+                </a>
+
+                <a class="btn secondary discord"
+                   href="https://discord.gg/DyxGJ6CnD"
+                   target="_blank"
+                   rel="noopener">
+                    Join Our Discord
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- ADMINISTRATOR DASHBOARD -->
+
+<main id="adminPage" class="container" hidden>
+
+    <form id="loginForm" class="card login">
+
+        <div class="eyebrow">Restricted Access</div>
+
+        <h2>Admin <span class="blue">Login.</span></h2>
+
+        <p>BlueLineRP website management.</p>
+
+        <label for="adminPassword">Owner Password</label>
+
+        <input id="adminPassword"
+               type="password"
+               autocomplete="current-password"
+               required>
+
+        <button type="submit" class="btn">Login →</button>
+
+        <p id="loginError" role="alert"></p>
+
+    </form>
+
+    <div id="dashboard" hidden>
+
+        <div class="admin-top">
+
+            <div>
+                <div class="eyebrow">BlueLineRP Management</div>
+                <h2>Admin <span class="blue">Panel.</span></h2>
+            </div>
+
+            <div class="actions">
+                <a class="btn secondary small" href="/">
+                    View Website
+                </a>
+                <button class="btn danger small" id="logout">
+                    Log Out
+                </button>
+            </div>
+
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span>Announcements</span>
+                <strong id="newsCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Pending Applications</span>
+                <strong id="appCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Pending Appeals</span>
+                <strong id="appealCount">0</strong>
+            </div>
+        </div>
+
+        <div class="admin-content">
+
+            <aside class="sidebar">
+                <button class="active" data-tab="newsTab">
+                    📢 Announcements
+                </button>
+
+                <button data-tab="appsTab">
+                    📋 Applications
+                </button>
+
+                <button data-tab="appealsTab">
+                    ⚖️ Ban Appeals
+                </button>
+
+                <button data-tab="settingsTab">
+                    ⚙️ Settings & Rules
+                </button>
+            </aside>
+
+            <div>
+
+                <section id="newsTab" class="admin-tab">
+                    <form id="newsForm" class="card">
+
+                        <h3>Publish Announcement</h3>
+
+                        <label>Title</label>
+                        <input name="title"
+                               maxlength="150"
+                               required>
+
+                        <label>Announcement</label>
+                        <textarea name="content"
+                                  maxlength="5000"
+                                  required></textarea>
+
+                        <button class="btn">
+                            Publish Announcement
+                        </button>
+
+                    </form>
+
+                    <div id="adminNews"></div>
+                </section>
+
+                <section id="appsTab" class="admin-tab" hidden>
+                    <h3 style="margin-bottom:20px">
+                        Staff Applications
+                    </h3>
+                    <div id="adminApps"></div>
+                </section>
+
+                <section id="appealsTab" class="admin-tab" hidden>
+                    <h3 style="margin-bottom:20px">
+                        Ban Appeals
+                    </h3>
+                    <div id="adminAppeals"></div>
+                </section>
+
+                <section id="settingsTab" class="admin-tab" hidden>
+
+                    <form id="settingsForm" class="card">
+
+                        <h3>Website Settings</h3>
+
+                        <label>Discord Invitation</label>
+                        <input name="discord"
+                               type="url"
+                               required>
+
+                        <label>FiveM Join Code</label>
+                        <input name="server"
+                               maxlength="32"
+                               required>
+
+                        <label>Homepage Description</label>
+                        <textarea name="description"
+                                  maxlength="1500"
+                                  required></textarea>
+
+                        <label>Server Rules</label>
+
+                        <p>
+                            One rule per line using:
+                            Title|Description
+                        </p>
+
+                        <textarea name="rules"
+                                  maxlength="20000"
+                                  style="min-height:320px"
+                                  required></textarea>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="maintenance">
+                            Enable maintenance notice
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="snow">
+                            Enable animated snowfall
+                        </label>
+
+                        <button class="btn">
+                            Save Website Settings
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <div class="container">
+
+        <div class="footer-row">
+            <p>
+                © <span id="year"></span> BlueLineRP.
+                All rights reserved.
+            </p>
+
+            <a class="discord"
+               href="https://discord.gg/DyxGJ6CnD"
+               target="_blank"
+               rel="noopener">
+                Discord Community
+            </a>
+
+            <a href="/?admin">🔒 Admin Login</a>
+        </div>
+
+        <p class="disclaimer">
+            Independent roleplay community.
+            Not affiliated with Rockstar Games or Take-Two Interactive.
+        </p>
+
+    </div>
+</footer>
+
+<div id="toast" role="status" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const adminMode =
+    new URLSearchParams(location.search).has("admin");
+
+$("publicPage").hidden = adminMode;
+$("adminPage").hidden = !adminMode;
+
+$("year").textContent = new Date().getFullYear();
+
+let adminPassword = "";
+let timeout;
+let toastTimer;
+let snowEnabled = true;
+
+function notify(message) {
+    $("toast").textContent = message;
+    $("toast").hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        $("toast").hidden = true;
+    }, 4000);
+}
+
+function element(tag, text, className) {
+    const node = document.createElement(tag);
+
+    if (text !== undefined) {
+        node.textContent = text;
+    }
+
+    if (className) {
+        node.className = className;
+    }
+
+    return node;
+}
+
+async function api(action, data = {}, admin = false) {
+    const headers = {
+        "Content-Type": "application/json"
+    };
+
+    if (admin) {
+        headers.Authorization = "Bearer " + adminPassword;
+    }
+
+    const response = await fetch("/api", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({action, ...data}),
+        cache: "no-store"
+    });
+
+    let result;
+
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error("Website API is not configured.");
+    }
+
+    if (!response.ok) {
+        throw new Error(result.error || "Request failed.");
+    }
+
+    if (admin) {
+        clearTimeout(timeout);
+        timeout = setTimeout(logout, 1800000);
+    }
+
+    return result;
+}
+
+function applySettings(settings) {
+    $("description").textContent = settings.description;
+
+    $("maintenance").hidden = !settings.maintenance;
+
+    document.querySelectorAll(".discord").forEach(a => {
+        a.href = settings.discord;
+    });
+
+    document.querySelectorAll(".connect").forEach(a => {
+        a.href = "https://cfx.re/join/" +
+                 encodeURIComponent(settings.server);
+    });
+
+    snowEnabled = settings.snow;
+    updateSnow();
+
+    const rules = $("rulesList");
+    rules.replaceChildren();
+
+    settings.rules.split("\n")
+        .filter(line => line.trim())
+        .forEach((line, index) => {
+            const [title, ...description] = line.split("|");
+
+            const details = element("details");
+
+            const summary = element(
+                "summary",
+                String(index + 1).padStart(2,"0") +
+                ". " + title
+            );
+
+            details.append(
+                summary,
+                element("p", description.join("|"))
+            );
+
+            rules.append(details);
+        });
+}
+
+function newsCard(post) {
+    const card = element("article", undefined, "card news-card");
+
+    card.append(
+        element("div", post.created_at + " UTC", "date"),
+        element("h3", post.title),
+        element("p", post.content)
+    );
+
+    return card;
+}
+
+async function loadPublic() {
+    try {
+        const data = await api("public");
+
+        applySettings(data.settings);
+
+        if (data.news.length) {
+            $("newsList").replaceChildren();
+
+            data.news.forEach(post => {
+                $("newsList").append(newsCard(post));
+            });
+        }
+    } catch {
+        $("rulesList").textContent =
+            "Please visit our Discord for the latest server rules.";
+    }
+}
+
+document.querySelectorAll(".submission").forEach(form => {
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const button = form.querySelector("button");
+        const result = form.querySelector(".form-result");
+
+        button.disabled = true;
+
+        try {
+            const data = Object.fromEntries(new FormData(form));
+
+            await api("submit", data);
+
+            form.reset();
+
+            result.textContent =
+                "✓ Submitted successfully. Staff will review your request.";
+
+            notify("Submission received!");
+        } catch (error) {
+            result.textContent = error.message;
+        } finally {
+            button.disabled = false;
+        }
+    });
+});
+
+function logout() {
+    adminPassword = "";
+    clearTimeout(timeout);
+    location.replace("/?admin");
+}
+
+$("logout").addEventListener("click", logout);
+
+$("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    adminPassword = $("adminPassword").value;
+    $("adminPassword").value = "";
+
+    try {
+        await refreshAdmin();
+
+        $("loginForm").hidden = true;
+        $("dashboard").hidden = false;
+
+        notify("Welcome back, Owner.");
+    } catch (error) {
+        adminPassword = "";
+        $("loginError").textContent = error.message;
+    }
+});
+
+document.querySelectorAll("[data-tab]").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab").forEach(tab => {
+            tab.hidden = tab.id !== button.dataset.tab;
+        });
+
+        document.querySelectorAll("[data-tab]").forEach(item => {
+            item.classList.toggle("active", item === button);
+        });
+    });
+});
+
+function actionButton(label, className, callback) {
+    const button = element(
+        "button",
+        label,
+        "btn small " + className
+    );
+
+    button.type = "button";
+
+    button.addEventListener("click", async () => {
+        button.disabled = true;
+
+        try {
+            await callback();
+        } catch (error) {
+            notify(error.message);
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    return button;
+}
+
+async function change(action, data) {
+    await api(action, data, true);
+    await refreshAdmin();
+
+    notify("Changes saved successfully.");
+}
+
+async function refreshAdmin() {
+    const data = await api("dashboard", {}, true);
+
+    applySettings(data.settings);
+
+    const settingsForm = $("settingsForm");
+
+    for (const [key, value] of Object.entries(data.settings)) {
+        const field = settingsForm.elements.namedItem(key);
+
+        if (!field) continue;
+
+        if (field.type === "checkbox") {
+            field.checked = value;
+        } else {
+            field.value = value;
+        }
+    }
+
+    $("newsCount").textContent = data.news.length;
+
+    $("appCount").textContent = data.submissions.filter(
+        item => item.kind === "application" &&
+                item.status === "pending"
+    ).length;
+
+    $("appealCount").textContent = data.submissions.filter(
+        item => item.kind === "appeal" &&
+                item.status === "pending"
+    ).length;
+
+    $("adminNews").replaceChildren();
+
+    data.news.forEach(post => {
+        const card = newsCard(post);
+
+        const actions = element("div", undefined, "actions");
+
+        actions.append(actionButton("Delete", "danger", async () => {
+            if (confirm("Delete this announcement?")) {
+                await change("deleteNews", {id: post.id});
+            }
+        }));
+
+        card.append(actions);
+        $("adminNews").append(card);
+    });
+
+    $("adminApps").replaceChildren();
+    $("adminAppeals").replaceChildren();
+
+    data.submissions.forEach(item => {
+        const card = element("article", undefined, "card");
+
+        card.append(
+            element("div", item.created_at + " UTC", "date"),
+            element("h3", item.name),
+            element("p", "Discord: " + item.discord),
+            element("p", "Status: " + item.status.toUpperCase()),
+            element("p", item.message)
+        );
+
+        const actions = element("div", undefined, "actions");
+
+        actions.append(
+            actionButton("Approve", "success", async () => {
+                await change("review", {
+                    id: item.id,
+                    status: "approved"
+                });
+            }),
+
+            actionButton("Deny", "danger", async () => {
+                await change("review", {
+                    id: item.id,
+                    status: "denied"
+                });
+            }),
+
+            actionButton("Delete", "secondary", async () => {
+                if (confirm("Permanently delete this submission?")) {
+                    await change("deleteSubmission", {
+                        id: item.id
+                    });
+                }
+            })
+        );
+
+        card.append(actions);
+
+        const target = item.kind === "appeal"
+            ? $("adminAppeals")
+            : $("adminApps");
+
+        target.append(card);
+    });
+
+    if (!$("adminApps").children.length) {
+        $("adminApps").append(element("p", "No applications yet."));
+    }
+
+    if (!$("adminAppeals").children.length) {
+        $("adminAppeals").append(element("p", "No appeals yet."));
+    }
+}
+
+$("newsForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+
+    try {
+        await change(
+            "publish",
+            Object.fromEntries(new FormData(form))
+        );
+
+        form.reset();
+    } catch (error) {
+        notify(error.message);
+    }
+});
+
+$("settingsForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+
+    data.maintenance = form.elements.maintenance.checked;
+    data.snow = form.elements.snow.checked;
+
+    try {
+        await change("settings", data);
+    } catch (error) {
+        notify(error.message);
+    }
+});
+
+// ANIMATED SNOWFALL
+
+const canvas = $("snow");
+const ctx = canvas.getContext("2d");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+let width, height;
+let snowflakes = [];
+let frame;
+let previous = 0;
+
+function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+
+    const amount = Math.min(190, Math.max(40, width / 8));
+
+    snowflakes = Array.from(
+        {length: Math.floor(amount)},
+        () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 2.2 + .5,
+            speed: Math.random() * 35 + 12,
+            opacity: Math.random() * .65 + .12,
+            drift: Math.random() * 18,
+            phase: Math.random() * Math.PI * 2
+        })
+    );
+}
+
+function drawSnow(time) {
+    const delta = previous
+        ? Math.min((time - previous) / 1000,.05)
+        : 0;
+
+    previous = time;
+
+    ctx.clearRect(0,0,width,height);
+
+    snowflakes.forEach(particle => {
+        particle.y += particle.speed * delta;
+
+        particle.x += (
+            Math.sin(time / 1800 + particle.phase)
+            * particle.drift + 5
+        ) * delta;
+
+        if (particle.y > height + 10) {
+            particle.y = -10;
+            particle.x = Math.random() * width;
+        }
+
+        if (particle.x > width + 10) particle.x = -10;
+        if (particle.x < -10) particle.x = width + 10;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            `rgba(220,245,255,${particle.opacity})`;
+
+        ctx.fill();
+    });
+
+    frame = requestAnimationFrame(drawSnow);
+}
+
+function updateSnow() {
+    cancelAnimationFrame(frame);
+
+    previous = 0;
+
+    if (
+        document.hidden ||
+        reducedMotion.matches ||
+        !snowEnabled
+    ) {
+        ctx.clearRect(0,0,width,height);
+        return;
+    }
+
+    frame = requestAnimationFrame(drawSnow);
+}
+
+resize();
+updateSnow();
+
+window.addEventListener("resize",resize);
+document.addEventListener("visibilitychange",updateSnow);
+reducedMotion.addEventListener("change",updateSnow);
+
+if (!adminMode) {
+    loadPublic();
+}
+</script>
+
+</body>
+</html>
